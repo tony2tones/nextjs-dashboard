@@ -6,7 +6,6 @@ import { redirect } from "next/navigation";
 import postgres from "postgres";
 import { signIn } from "@/auth";
 import { AuthError } from "next-auth";
-import { sign } from "crypto";
 
 export type State = {
   message?: string | null;
@@ -34,9 +33,12 @@ const InvoiceSchema = z.object({
   date: z.string(),
 });
 
-export async function authenticate(prevState: State, data: FormData) {
+export async function authenticate(
+  prevState: string | undefined,
+  formData: FormData,
+): Promise<string | undefined> {
   try {
-    await signIn("credentials", FormData);
+    await signIn("credentials", formData);
   } catch (error) {
     if (error instanceof AuthError) {
       switch (error.message) {
